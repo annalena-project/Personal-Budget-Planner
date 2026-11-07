@@ -43,7 +43,35 @@ def find_category(root, wanted_category):                        # Search for a 
             current = current.right 
 
     return None 
-        
+
+def get_min_node(node):                  # Find the smallest category in a subtree
+    current = node                       # Start at the given node
+    while current.left is not None:      # Keep going left while a child exists
+        current = current.left           # Move to the left child
+    return current                       # Return the smallest node
+
+def delete_category(node, wanted_category):  # Delete a category from the BST
+    if node is None:                         # No matching category found
+        return None                          # Return None if the node does not exist
+
+    if wanted_category < node.category:
+        node.left = delete_category(node.left, wanted_category)
+    elif wanted_category > node.category:
+        node.right = delete_category(node.right, wanted_category)
+    else:
+        if node.left is None:
+            return node.right
+        elif node.right is None:
+            return node.left
+
+        successor = get_min_node(node.right)
+        node.category = successor.category
+        node.expenses_ids = successor.expenses_ids 
+
+        node.right = delete_category(node.right, successor.category)
+
+    return node         # Return the updated node
+
 
 
 
@@ -73,3 +101,30 @@ def find_category(root, wanted_category):                        # Search for a 
 # print(find_category(root, "Food"))       # Expected: [101, 102]
 # print(find_category(root, "Shopping"))   # Expected: [105]
 # print(find_category(root, "Travel"))     # Expected: None
+
+# root = None
+# root = insert(root, "Food", 101)
+# root = delete_category(root, "Food")
+
+# print(find_category(root, "Food"))  # Expected: None
+
+# root = insert(root, "Housing", 102)        # Add Housing
+# root = delete_category(root, "Housing")    # Delete Housing
+
+# print(find_category(root, "Housing"))      # Expected: None
+# print(find_category(root, "Food"))         # Expected: None
+
+# root = None
+# root = insert(root, "Food", 101)
+# root = insert(root, "Housing", 102)
+# root = delete_category(root, "Housing")
+# print(find_category(root, "Food"))  # Expected: [101]
+
+# root = None
+# root = insert(root, "Food", 101)
+# root = insert(root, "Housing", 102)
+# root = insert(root, "Shopping", 103)
+# root = delete_category(root, "Housing")
+
+# print(find_category(root, "Shopping"))  # Expected: [103]
+# print(find_category(root, "Housing"))   # Expected: None
