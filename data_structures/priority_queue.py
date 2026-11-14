@@ -59,7 +59,7 @@ class PriorityQueue:                   # A class that will store expenses based 
 
 
 
-# Test adding expenses with different priorities
+#--------  Test adding expenses with different priorities-------------------------------------
 # pq = PriorityQueue()
 
 # pq.enqueue("Shopping", 3)  # Low
@@ -73,7 +73,7 @@ class PriorityQueue:                   # A class that will store expenses based 
 # print(pq.peek())     # Expected: Food
 # print(len(pq))       # Expected: 2
 
-# # Test expenses with the same priority
+# ------------ Test expenses with the same priority  ----------------------------------------
 # pq2 = PriorityQueue()
 
 # pq2.enqueue("Groceries", 1)
@@ -82,7 +82,7 @@ class PriorityQueue:                   # A class that will store expenses based 
 # print(pq2.dequeue())  # Expected: Groceries
 # print(pq2.dequeue())  # Expected: Rent
 
-# # Test an empty Priority Queue
+# ------------ Test an empty Priority Queue ------------------------------------------------
 # pq3 = PriorityQueue()
 
 # print(pq3.queue_is_empty())  # Expected: True
