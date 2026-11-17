@@ -45,6 +45,15 @@ class HashTable:
         for index in range(len(self.buckets)):
             print(index, self.buckets[index])                   # Print the bucket number (index) and what is stored in that bucket.
 
+    def delete(self, key):                                      # Removes information using a key
+        bucket = self.buckets[self._bucket_index(key)]          # Finds the correct bucket
+        for position in range(len(bucket)):                     # Go through each position in the bucket
+            if bucket[position][0] == key:                      # Check if the ID matches the key
+                bucket.pop(position)                            # Removes the entry
+                self.size -= 1                                  # Decreases the number of entries by 1
+                return True                                     # True = entry was removed 
+        return False                                            # False = key not found 
+
 
 
 
@@ -57,4 +66,14 @@ class HashTable:
 # print(budget_map.size)
 # budget_map.put(101, "Updated Rent")
 # print(budget_map.get(101))
-#-----------------------------------------
+
+# budget_map = HashTable()
+
+# budget_map.put(101, "Rent")
+# budget_map.put(102, "Groceries")
+
+# print(budget_map.delete(101))
+# print(budget_map.size)
+
+# print(budget_map.delete(999))
+# #-----------------------------------------
