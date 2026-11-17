@@ -57,6 +57,30 @@ class PriorityQueue:                   # A class that will store expenses based 
             self._heap[index], self._heap[smaller] = self._heap[smaller], self._heap[index]   # Swap the parent and child to put them in the correct order
             index = smaller                                                                   # Move to the child's position and continue checking down the heap
 
+    def update_priority(self, expense_id, new_priority):
+        for index in range(len(self._heap)):                                   # Go through every position in the heap to look for the expense
+            entry = self._heap[index]                                          # Get the expense information stored at this position
+            if entry[2] == expense_id:                                         # Check if the ID in this entry matches the expense ID we want to update
+                self._heap[index] = (new_priority, entry[1], entry[2])         # Create a new tuple with the new priority, but keep the original arrival order and expense ID
+
+                if new_priority < entry[0]:                                        # If the new number is smaller than the old number, the expense now has higher priority
+                    self._shift_up(index)                                          # Move the expense up in the heap until it is in the correct position
+                elif new_priority > entry[0]:                                      # If the new number is larger than the old number, the expense now has lower priority
+                    self._shift_down(index)                                        # Move the expense down in the heap until it is in the correct position
+                return True                                                    # Stop searching and return True because the expense was found and updated
+        return False                                                       # Return False if we checked the entire heap and could not find the expense ID
+
+    def display_by_priority(self):
+        temporary_queue = PriorityQueue()             # Create a separate queue so the original expenses are not removed
+        temporary_queue._heap = self._heap.copy()     # Copy all heap entries, including their priority and arrival order
+        result = [] 
+
+        while not temporary_queue.queue_is_empty():
+             expense_id = temporary_queue.dequeue()
+             result.append(expense_id) 
+        return result                                 # Return all expense IDs in priority order without removing them from the original queue
+           
+
 
 
 #--------  Test adding expenses with different priorities-------------------------------------
@@ -89,6 +113,54 @@ class PriorityQueue:                   # A class that will store expenses based 
 # print(pq3.peek())            # Expected: None
 # print(pq3.dequeue())         # Expected: None
 
-    
+# ------------- Test Update ----------------------------------------------------------------
+pq = PriorityQueue()  # Create a new empty priority queue
+
+pq.enqueue(101, 1)  # Add expense 101 with High priority
+pq.enqueue(102, 2)  # Add expense 102 with Medium priority
+pq.enqueue(103, 3)  # Add expense 103 with Low priority
+
+print("Update priority:", pq.update_priority(103, 1))  # Change expense 103 from Low to High
+
+print("First:", pq.dequeue())   # Expected: 101
+print("Second:", pq.dequeue())  # Expected: 103
+print("Third:", pq.dequeue())   # Expected: 102    
+
+# ---------- Test High to Low ----------
+
+# pq = PriorityQueue()  # Create a new empty priority queue
+
+# pq.enqueue(101, 1)  # Add expense 101 with High priority
+# pq.enqueue(102, 2)  # Add expense 102 with Medium priority
+# pq.enqueue(103, 3)  # Add expense 103 with Low priority
+
+# print("Update priority:", pq.update_priority(101, 3))  # Change expense 101 from High to Low
+
+# print("First:", pq.dequeue())   # Expected: 102
+# print("Second:", pq.dequeue())  # Expected: 101
+# print("Third:", pq.dequeue())   # Expected: 103
+
+
+# # ---------- Test expense ID not found ----------
+
+# pq = PriorityQueue()  # Create a new empty priority queue
+
+# pq.enqueue(101, 1)  # Add expense 101 with High priority
+# pq.enqueue(102, 2)  # Add expense 102 with Medium priority
+
+# print("Update missing ID:", pq.update_priority(999, 1))  # Try to update expense 999, which does not exist
+
+# ---------- Test display_by_priority() ----------
+
+# pq = PriorityQueue()  # Create a new empty priority queue
+
+# pq.enqueue(101, 3)  # Add expense 101 with Low priority
+# pq.enqueue(102, 1)  # Add expense 102 with High priority
+# pq.enqueue(103, 2)  # Add expense 103 with Medium priority
+# pq.enqueue(104, 1)  # Add expense 104 with High priority
+
+# print("Expenses in priority order:", pq.display_by_priority())  # Show all expense IDs from High to Low
+# print("Number of expenses after display:", len(pq))  # Check that all four expenses are still in the original queue
+# print("First expense still in queue:", pq.peek())  # Check that the highest-priority expense is still available
 
 
