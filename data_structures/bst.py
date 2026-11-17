@@ -72,6 +72,16 @@ def delete_category(node, wanted_category):  # Delete a category from the BST
 
     return node         # Return the updated node
 
+def remove_expense_from_category(root, category, expense_id):   # Remove one expense ID from a category
+    expense_ids = find_category(root, category)                 # Get the list of IDs for the category
+    if expense_ids is None or expense_id not in expense_ids:    # Category or ID does not exist
+        return root                                             # Nothing to remove
+
+    expense_ids.remove(expense_id)                              # Remove only this expense ID
+    if len(expense_ids) == 0:                                   # The category is now empty
+        root = delete_category(root, category)                  # Remove the empty category node
+    return root                                                 # Return the updated root
+
 
 
 
@@ -141,3 +151,23 @@ def delete_category(node, wanted_category):  # Delete a category from the BST
 
 # print(root.category)
 # print(find_category(root, "Food"))
+
+# ---------- Test removing an expense from a category ----------
+
+# root = None
+# root = insert(root, "Food", 101)
+# root = insert(root, "Food", 102)
+# root = insert(root, "Housing", 103)
+
+# print("Before removal:", find_category(root, "Food"))
+
+# root = remove_expense_from_category(root, "Food", 101)
+# print("After removing 101:", find_category(root, "Food"))
+
+# root = remove_expense_from_category(root, "Food", 102)
+# print("After removing 102:", find_category(root, "Food"))
+
+# print("Housing still exists:", find_category(root, "Housing"))
+
+# root = remove_expense_from_category(root, "Travel", 999)
+# print("Housing after missing ID:", find_category(root, "Housing"))
