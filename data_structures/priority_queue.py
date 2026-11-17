@@ -79,6 +79,23 @@ class PriorityQueue:                   # A class that will store expenses based 
              expense_id = temporary_queue.dequeue()
              result.append(expense_id) 
         return result                                 # Return all expense IDs in priority order without removing them from the original queue
+
+    def remove(self, expense_id):                                  # Remove one expense from the queue
+        for index in range(len(self._heap)):                       # Go through every position in the heap
+            if self._heap[index][2] == expense_id:                 # Check if this entry has the expense ID we want to remove
+                last = self._heap.pop()                            # Remove the last entry in the heap
+
+                if index < len(self._heap):                        # Check if the removed entry was not the last one
+                    self._heap[index] = last                       # Put the last entry where the removed expense was
+
+                    if index > 0 and self._heap[index][:2] < self._heap[(index - 1) // 2][:2]:  # Check if the expense has higher priority than its parent
+                        self._shift_up(index)                      # Move the expense up to its correct position
+                    else:
+                        self._shift_down(index)                    # Move the expense down if needed
+
+                return True                                       # Return True because the expense was removed
+
+        return False                                              # Return False if the expense ID was not found
            
 
 
@@ -114,17 +131,17 @@ class PriorityQueue:                   # A class that will store expenses based 
 # print(pq3.dequeue())         # Expected: None
 
 # ------------- Test Update ----------------------------------------------------------------
-pq = PriorityQueue()  # Create a new empty priority queue
+# pq = PriorityQueue()  # Create a new empty priority queue
 
-pq.enqueue(101, 1)  # Add expense 101 with High priority
-pq.enqueue(102, 2)  # Add expense 102 with Medium priority
-pq.enqueue(103, 3)  # Add expense 103 with Low priority
+# pq.enqueue(101, 1)  # Add expense 101 with High priority
+# pq.enqueue(102, 2)  # Add expense 102 with Medium priority
+# pq.enqueue(103, 3)  # Add expense 103 with Low priority
 
-print("Update priority:", pq.update_priority(103, 1))  # Change expense 103 from Low to High
+# print("Update priority:", pq.update_priority(103, 1))  # Change expense 103 from Low to High
 
-print("First:", pq.dequeue())   # Expected: 101
-print("Second:", pq.dequeue())  # Expected: 103
-print("Third:", pq.dequeue())   # Expected: 102    
+# print("First:", pq.dequeue())   # Expected: 101
+# print("Second:", pq.dequeue())  # Expected: 103
+# print("Third:", pq.dequeue())   # Expected: 102    
 
 # ---------- Test High to Low ----------
 
@@ -162,5 +179,29 @@ print("Third:", pq.dequeue())   # Expected: 102
 # print("Expenses in priority order:", pq.display_by_priority())  # Show all expense IDs from High to Low
 # print("Number of expenses after display:", len(pq))  # Check that all four expenses are still in the original queue
 # print("First expense still in queue:", pq.peek())  # Check that the highest-priority expense is still available
+
+# ---------- Test remove() ----------
+
+pq = PriorityQueue()
+
+pq.enqueue(101, 1)  # High priority
+pq.enqueue(102, 2)  # Medium priority
+pq.enqueue(103, 3)  # Low priority
+pq.enqueue(104, 1)  # High priority
+
+print("Before removal:", pq.display_by_priority())  # Expected: [101, 104, 102, 103]
+
+print("Remove 102:", pq.remove(102))  # Expected: True
+print("After removing 102:", pq.display_by_priority())  # Expected: [101, 104, 103]
+
+print("Remove 101:", pq.remove(101))  # Expected: True
+print("After removing 101:", pq.display_by_priority())  # Expected: [104, 103]
+
+print("Remove 103:", pq.remove(103))  # Expected: True
+print("After removing 103:", pq.display_by_priority())  # Expected: [104]
+
+print("Remove missing ID:", pq.remove(999))  # Expected: False
+print("Final queue:", pq.display_by_priority())  # Expected: [104]
+print("Number of expenses:", len(pq))  # Expected: 1
 
 
