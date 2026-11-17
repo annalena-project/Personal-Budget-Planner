@@ -128,3 +128,16 @@ def delete_category(node, wanted_category):  # Delete a category from the BST
 
 # print(find_category(root, "Shopping"))  # Expected: [103]
 # print(find_category(root, "Housing"))   # Expected: None
+
+# root = None
+# root = insert(root, "Food", 101)
+# root = insert(root, "Entertainment", 102)
+# root = insert(root, "Housing", 103)
+
+# print(root.left.category)
+# print(root.right.category)
+
+# root = delete_category(root, "Food")
+
+# print(root.category)
+# print(find_category(root, "Food"))
