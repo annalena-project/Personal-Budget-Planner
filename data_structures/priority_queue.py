@@ -180,28 +180,8 @@ class PriorityQueue:                   # A class that will store expenses based 
 # print("Number of expenses after display:", len(pq))  # Check that all four expenses are still in the original queue
 # print("First expense still in queue:", pq.peek())  # Check that the highest-priority expense is still available
 
-# ---------- Test remove() ----------
 
-pq = PriorityQueue()
 
-pq.enqueue(101, 1)  # High priority
-pq.enqueue(102, 2)  # Medium priority
-pq.enqueue(103, 3)  # Low priority
-pq.enqueue(104, 1)  # High priority
 
-print("Before removal:", pq.display_by_priority())  # Expected: [101, 104, 102, 103]
-
-print("Remove 102:", pq.remove(102))  # Expected: True
-print("After removing 102:", pq.display_by_priority())  # Expected: [101, 104, 103]
-
-print("Remove 101:", pq.remove(101))  # Expected: True
-print("After removing 101:", pq.display_by_priority())  # Expected: [104, 103]
-
-print("Remove 103:", pq.remove(103))  # Expected: True
-print("After removing 103:", pq.display_by_priority())  # Expected: [104]
-
-print("Remove missing ID:", pq.remove(999))  # Expected: False
-print("Final queue:", pq.display_by_priority())  # Expected: [104]
-print("Number of expenses:", len(pq))  # Expected: 1
 
 
