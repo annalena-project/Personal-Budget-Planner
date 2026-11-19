@@ -122,9 +122,11 @@ class BudgetManager:
             for entry in bucket:
                 expenses.append(entry[1])
 
+        order = {"High": 1, "Medium": 2, "Low": 3}
+
         for index in range(len(expenses)):
              for next_index in range(index + 1,len(expenses)):
-                if expenses[index]["priority"] > expenses[next_index]["priority"]:
+                if order[expenses[index]["priority"]] > order[expenses[next_index]["priority"]]:
                     expenses[index], expenses[next_index] = expenses[next_index], expenses[index]
                    
         return expenses
