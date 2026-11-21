@@ -8,6 +8,7 @@ class BudgetManager:
         self.monthly_budget = 0
         self.expenses = HashTable()
         self.category_root = None
+        self.next_expense_id = 101
 
     # Set the budget
     def set_budget(self, amount):
@@ -25,6 +26,7 @@ class BudgetManager:
             return False
 
         expense = {
+            "id": expense_id,
             "name": name,
             "amount": amount,
             "category": category,
@@ -131,49 +133,3 @@ class BudgetManager:
                    
         return expenses
                             
-
-
-    
-
-
-                
-
-
-
-
-
-
-
-
-
-
-    
-
-                        
-
-
-                
-            
-
-
-
-        
-
-            
-
-
-
-
-        
-
-        
-
-
-    
-
-    
-    
-
-            
-
-
