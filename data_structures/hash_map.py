@@ -21,6 +21,8 @@ class HashTable:
         # Step 3: If the ID was not found, add the new expense to this bucket.
         bucket.append([key, value])                              # Add the new ID and its information to the bucket [key, value].
         self.size += 1                                           # Increase the number of saved expenses by 1.
+        if self.load_factor() > 0.75:
+            self.resize()                                        # Resize the hash table if the load factor exceeds 0.75
 
 
     def get(self, key):
@@ -39,6 +41,15 @@ class HashTable:
     def load_factor(self):
         # Divide the number of saved expenses (self.size) by the number of buckets.
         return self.size / len(self.buckets)
+
+    def resize(self):
+        old_buckets = self.buckets
+        self.buckets = [[] for _ in range(len(old_buckets) * 2)]
+        self.size = 0
+
+        for bucket in old_buckets:
+            for key, value in bucket:
+                self.put(key, value)
 
     def display(self):
         # Go through each bucket using its index number.
