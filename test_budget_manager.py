@@ -1,6 +1,5 @@
 from budget_manager import BudgetManager
 
-
 # Test 1: Set budget
 def test_set_budget():
     manager = BudgetManager()
@@ -8,6 +7,7 @@ def test_set_budget():
 
     assert manager.monthly_budget == 1500
 
+# Test 2: Add expense
 def test_add_expense():
     manager = BudgetManager()
     manager.add_expense(101, "Groceries", 200, "Food", "High")
@@ -131,4 +131,3 @@ def test_over_budget():
 
     assert manager.calculate_total() == 150
     assert manager.calculate_remaining() == -50
-    

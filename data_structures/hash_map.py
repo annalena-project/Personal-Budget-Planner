@@ -1,8 +1,8 @@
 
 class HashTable:
     def __init__(self, bucket_count=8):                         # Create the main list. 
-        self.buckets = [[] for _ in range(bucket_count)]        # Each item is an empty bucket list.
-        self.size =  0                                          # Start with 0 expenses because nothing has been added yet
+        self.buckets = [[] for _ in range(bucket_count)]      
+        self.size =  0                                          
 
     def _bucket_index(self, key):                               # Find which bucket the key belongs to.
         hash_code = hash(key)                                   # Convert the key to a hash number.
@@ -57,15 +57,11 @@ class HashTable:
             print(index, self.buckets[index])                   # Print the bucket number (index) and what is stored in that bucket.
 
     def delete(self, key):                                      # Removes information using a key
-        bucket = self.buckets[self._bucket_index(key)]          # Finds the correct bucket
-        for position in range(len(bucket)):                     # Go through each position in the bucket
-            if bucket[position][0] == key:                      # Check if the ID matches the key
-                bucket.pop(position)                            # Removes the entry
-                self.size -= 1                                  # Decreases the number of entries by 1
+        bucket = self.buckets[self._bucket_index(key)]          
+        for position in range(len(bucket)):                     
+            if bucket[position][0] == key:                      
+                bucket.pop(position)                           
+                self.size -= 1                                  
                 return True                                     # True = entry was removed 
         return False                                            # False = key not found 
-
-
-
-
 

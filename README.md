@@ -1,4 +1,4 @@
-Personal Budget Planner 💰
+## Personal Budget Planner 💰
 
 A Python program that helps users keep track of their monthly budget and expenses. Users can add, update, remove, and search for expenses, sort them by priority, and see how much money they have left in their budget.
 
