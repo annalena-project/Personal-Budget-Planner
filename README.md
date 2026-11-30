@@ -1,4 +1,4 @@
-## Personal Budget Planner 💰
+# Personal Budget Planner 💰
 
 A Python program that helps users keep track of their monthly budget and expenses. Users can add, update, remove, and search for expenses, sort them by priority, and see how much money they have left in their budget.
 
@@ -56,7 +56,28 @@ When the program starts, users can choose from the following menu options:
 | 8. View Budget Summary | Display the monthly budget, total expenses, and remaining budget |
 | 9. Exit | Close the program |
 
+### Usage Example
 
+The user sets a monthly budget of $1500 and adds an expense
+of $800 for rent.
+
+```text
+Enter your choice 1-9: 1
+Add your Monthly Budget: 1500
+Monthly Budget added/Updated to: $1500.00
+
+Enter your choice 1-9: 2
+Add Expense Name: Rent
+Add Expense Amount: 800
+Add Expense Category: Housing
+Add Expense Priority: High
+Expense added with ID: 101
+
+Enter your choice 1-9: 8
+Monthly Budget: $1500.00
+Total Expenses: $800.00
+Remaining Budget: $700.00
+```
 
 
 ## 📁 Project Structure
@@ -153,3 +174,4 @@ python -m pytest -v
 ```
 
 All 13 tests passed successfully.
+
