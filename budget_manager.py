@@ -1,13 +1,11 @@
 
 from data_structures.hash_map import HashTable
-from data_structures.bst import insert, find_category, remove_expense_from_category
 
 class BudgetManager:
 
     def __init__(self):
         self.monthly_budget = 0
         self.expenses = HashTable()
-        self.category_root = None
         self.next_expense_id = 101
 
     # Set the budget
@@ -33,7 +31,6 @@ class BudgetManager:
             "priority": priority
         }
         self.expenses.put(expense_id, expense)
-        self.category_root = insert(self.category_root, category, expense_id)
 
         return True
     
@@ -55,26 +52,19 @@ class BudgetManager:
         if expense is None:
             return False
 
-        self.category_root = remove_expense_from_category(
-            self.category_root, expense["category"], expense_id
-        )
-
         self.expenses.delete(expense_id)
         return True
     
     # Find expenses by category
     def find_expenses_by_category(self, category):
-        expense_ids = find_category(self.category_root, category)
-
-        if expense_ids is None:
-            return []
-
         expenses = []
 
-        for expense_id in expense_ids:
-            expense = self.get_expense(expense_id)
-            if expense is not None:
-                expenses.append(expense)
+        for bucket in self.expenses.buckets:
+            for entry in bucket:
+                # Check if the category matches
+                if entry[1]["category"] == category:
+                    # Append the matching expense
+                    expenses.append(entry[1])
 
         return expenses
     
@@ -88,13 +78,6 @@ class BudgetManager:
         if amount < 0:
          return False
 
-        if expense["category"] != category:
-           self.category_root = remove_expense_from_category(
-               self.category_root, expense["category"], expense_id
-            )
-           self.category_root = insert(
-               self.category_root, category, expense_id
-            )
 
         expense["name"] = name
         expense["amount"] = amount
