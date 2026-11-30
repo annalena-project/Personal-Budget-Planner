@@ -68,45 +68,4 @@ class HashTable:
 
 
 
-# ------- Testing  ----------------------
-# budget_map = HashTable()
-# budget_map.put(101, "Rent")
-# budget_map.put(102, "Groceries")
 
-# print(budget_map.buckets)
-# print(budget_map.size)
-# budget_map.put(101, "Updated Rent")
-# print(budget_map.get(101))
-
-# budget_map = HashTable()
-
-# budget_map.put(101, "Rent")
-# budget_map.put(102, "Groceries")
-
-# print(budget_map.delete(101))
-# print(budget_map.size)
-
-# print(budget_map.delete(999))
-# #-----------------------------------------
-
-# ---------- Test Hash Map with expense information ----------
-
-# budget_map = HashTable()  # Create an empty Hash Map
-
-# expense = {  # Store information about one expense
-#     "name": "Rent",
-#     "amount": 1200,
-#     "category": "Housing",
-#     "priority": 1
-# }
-
-# budget_map.put(101, expense)  # Add expense 101 to the Hash Map
-
-# print("Original expense:", budget_map.get(101))  # Show the saved expense
-# print("Size:", budget_map.size)  # Expected: 1
-
-# expense["amount"] = 1500  # Change the amount from 1200 to 1500
-# budget_map.put(101, expense)  # Update the existing expense
-
-# print("Updated expense:", budget_map.get(101))  # Show the updated information
-# print("Size after update:", budget_map.size)  # Expected: 1
