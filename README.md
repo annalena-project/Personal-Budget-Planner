@@ -20,6 +20,7 @@ The program uses a custom Hash Map to store expenses and find them by ID, and a 
 ### Prerequisites
 - Python 3.10+
 - Git
+- pytest (for automated testing)
 
 ### Steps
 
@@ -57,20 +58,22 @@ When the program starts, users can choose from the following menu options:
 
 
 
+
 ## 📁 Project Structure
 
 ```text
 Personal-Budget-Planner/
 │
 ├── data_structures/
-│   ├── hash_map.py          # Custom Hash Map for storing expenses by ID
-│   └── bst.py               # Binary Search Tree for organizing expenses by category
-├── budget_manager.py        # Manages expenses, priorities, and budget calculations
-├── main.py                  # Main menu and user input
-├── test_budget_manager.py   # Automated unit tests using unittest
-├── README.md                # Project documentation
-└── .gitignore               # Files and folders Git should ignore
+│   ├── hash_map.py          # Hash Map
+│   └── bst.py               # Binary Search Tree
+├── budget_manager.py        # Budget management
+├── main.py                  # Main menu
+├── test_budget_manager.py   # Automated tests
+├── README.md                # Documentation
+└── .gitignore               # Ignored files
 ```
+
 
 
 ## 🛠️ Data Structures Used
@@ -118,3 +121,38 @@ Tests include:
 - Handling invalid inputs and expenses that do not exist
 - Displaying a warning when expenses exceed the monthly budget
 - Testing automatic Hash Map resizing when more expenses are added
+
+
+### Automated Testing
+
+The project includes 13 automated tests written using pytest.
+The tests cover normal cases, boundary cases, and invalid input.
+
+The tests cover:
+- Setting the monthly budget
+- Adding expenses
+- Removing expenses
+- Updating expenses
+- Searching expenses by category
+- Calculating total expenses and remaining budget
+- Sorting expenses by priority
+- Automatic Hash Map resizing
+- Handling duplicate IDs
+- Handling missing IDs
+- Handling negative amounts
+- Handling a zero budget
+- Handling expenses that exceed the budget
+
+To install pytest:
+
+```bash
+python -m pip install pytest
+```
+
+To run the tests:
+
+```bash
+python -m pytest -v
+```
+
+All 13 tests passed successfully.
