@@ -1,3 +1,4 @@
+# BudgetManager handles budgets, expenses, calculations, and sorting.
 
 from data_structures.hash_map import HashTable
 
@@ -8,7 +9,7 @@ class BudgetManager:
         self.expenses = HashTable()
         self.next_expense_id = 101
 
-    # Set the budget
+    # Set or update the monthly budget
     def set_budget(self, amount):
         if amount < 0:
             return False
@@ -20,6 +21,7 @@ class BudgetManager:
         if amount < 0:
             return False
 
+        # Check if the expense ID already exists
         if self.get_expense(expense_id) is not None:
             return False
 
@@ -76,13 +78,16 @@ class BudgetManager:
             return False
 
         if amount < 0:
-         return False
+            return False
 
-
-        expense["name"] = name
-        expense["amount"] = amount
-        expense["category"] = category
-        expense["priority"] = priority
+        expense = {
+            "id": expense_id,
+            "name": name,
+            "amount": amount,
+            "category": category,
+            "priority": priority
+        }    
+        self.expenses.put(expense_id, expense)
 
         return True
 

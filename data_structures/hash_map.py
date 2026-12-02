@@ -1,62 +1,61 @@
 
 class HashTable:
-    def __init__(self, bucket_count=8):                         # Create the main list. 
+    def __init__(self, bucket_count=8):                         
         self.buckets = [[] for _ in range(bucket_count)]      
         self.size =  0                                          
 
-    def _bucket_index(self, key):                               # Find which bucket the key belongs to.
-        hash_code = hash(key)                                   # Convert the key to a hash number.
-        return hash_code % len(self.buckets)                    # Find the bucket number where the key should go.
+    def _bucket_index(self, key):                               # Finds the correct bucket 
+        hash_code = hash(key)                                  
+        return hash_code % len(self.buckets)                    # Modulo 
 
-    def put(self, key, value):
-        index = self._bucket_index(key)                         # Find the bucket number for this key.
-        bucket = self.buckets[index]                            # Get the bucket at this index.
+    def put(self, key, value):                                  # Add ot update value 
+        index = self._bucket_index(key)                         
+        bucket = self.buckets[index]                            
 
-        # Step 2: Check if the key (ID) already exists in this bucket.
-        for entry in bucket:                                    # Go through each saved entry in this bucket.
-            if entry[0] == key:                                 # Check if the saved ID (entry[0]) matches the ID (key).
-                # The ID already exists, so update its information instead of adding it again.                              
-                entry[1] = value                                # If the IDs match, replace the old information with the new value.
+        # Check if the key (ID) already exists in this bucket.
+        for entry in bucket:                                    
+            if entry[0] == key:                                 
+                # If ID already exists                               
+                entry[1] = value                                 # Repplace old information with new 
                 return 
-        # Step 3: If the ID was not found, add the new expense to this bucket.
-        bucket.append([key, value])                              # Add the new ID and its information to the bucket [key, value].
-        self.size += 1                                           # Increase the number of saved expenses by 1.
+        # If the ID was not found, add new key-value pair
+        bucket.append([key, value])                             
+        self.size += 1                                           
         if self.load_factor() > 0.75:
-            self.resize()                                        # Resize the hash table if the load factor exceeds 0.75
+            self.resize()                                        # Resize the hash table if the load factor exceeds 75%
 
 
-    def get(self, key):
-        # Step 1: Use the ID (key) to find which bucket contains the expense.
-        index = self._bucket_index(key)                          # Find the bucket number for the ID (key).
-        bucket = self.buckets[index]                             # Get the bucket at this number (index).
+    def get(self, key):                                         # Show expense information 
+        index = self._bucket_index(key)                          
+        bucket = self.buckets[index]                             
 
-        # Step 2: Search only the selected bucket.
-        for expenses_key, stored_value in bucket:                # Go through each saved ID and its information in this bucket.
-            if expenses_key == key:                              # Check if the saved ID (expenses_key) matches the ID (key).
-                return stored_value                              # If the IDs match, return the saved expense information (stored_value).
+        # Search only the selected bucket.
+        for expenses_key, stored_value in bucket:                # Go through each saved key
+            if expenses_key == key:                              
+                return stored_value                             
 
-        #  The loop ended without finding the key, error message.
+        # No key match 
         raise KeyError(f"No expense found for ID {key}.")
 
-    def load_factor(self):
-        # Divide the number of saved expenses (self.size) by the number of buckets.
+    def load_factor(self):                                      # Check how full the Hash Table is 
+        # Entries / nr buckets 
         return self.size / len(self.buckets)
 
-    def resize(self):
-        old_buckets = self.buckets
-        self.buckets = [[] for _ in range(len(old_buckets) * 2)]
+    def resize(self):                                           
+        old_buckets = self.buckets                                  # Saving old bucket and info 
+        self.buckets = [[] for _ in range(len(old_buckets) * 2)]    # Double the number of buckets
         self.size = 0
 
         for bucket in old_buckets:
             for key, value in bucket:
-                self.put(key, value)
+                self.put(key, value)                                # Add key-value pairs to new hash table 
 
     def display(self):
-        # Go through each bucket using its index number.
+        # Display all buckets and their stored expenses
         for index in range(len(self.buckets)):
-            print(index, self.buckets[index])                   # Print the bucket number (index) and what is stored in that bucket.
+            print(index, self.buckets[index])                   
 
-    def delete(self, key):                                      # Removes information using a key
+    def delete(self, key):                                      # Removes key-value pair using a key
         bucket = self.buckets[self._bucket_index(key)]          
         for position in range(len(bucket)):                     
             if bucket[position][0] == key:                      

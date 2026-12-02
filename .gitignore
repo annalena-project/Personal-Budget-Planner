@@ -1,3 +1,4 @@
 # Ignore files that Python creates automatically
 __pycache__/
 *.pyc
+.pytest_cache/

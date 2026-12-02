@@ -1,3 +1,5 @@
+# I use my main.py file to show the menu and let the user interact with the system.
+
 
 from budget_manager import BudgetManager
 manager = BudgetManager()
@@ -13,11 +15,11 @@ while True:
     print("7. Remove Expense by ID:")
     print("8. View Budget Summary")
     print("9. Exit")
-    choice = input("Enter your choice 1-9: ")
+    choice = input("Enter your choice 1-9: ")                       # Store the users choice of number in the variable choice  
 
-    if choice == "1":
+    if choice == "1":    # Set or Update Monthly Budget
         try:
-            amount = float(input("Add your Monthly Budget: "))
+            amount = float(input("Add your Monthly Budget: "))         # float = convert
         except ValueError:
             print("Please enter a valid number!")
             continue
@@ -28,7 +30,7 @@ while True:
         else:
             print("Invalid amount. Please add a positive value.")
 
-    elif choice == "2":
+    elif choice == "2":      # Add Expense
         expense_id = manager.next_expense_id
         name = input("Add Expense Name: ").strip()
         try:
@@ -49,12 +51,12 @@ while True:
         else:
             print("Failed to add expense!")
 
-    elif choice == "3":
+    elif choice == "3":         # View all Expenses by Priority
         expenses = manager.sort_expenses_by_priority()
         for expense in expenses:
              print(expense["id"], expense["name"], expense["amount"], expense["category"], expense["priority"])
 
-    elif choice == "4":
+    elif choice == "4":         # Search Expense by ID
         try:
             expense_id = int(input("Add Expense ID number to search: "))
         except ValueError:
@@ -66,16 +68,16 @@ while True:
         else:
             print("No expense ID found!")
 
-    elif choice == "5":
+    elif choice == "5":         # Search Expense by Category
         category = input("Add Expense Category to search: ")
         expenses = manager.find_expenses_by_category(category)
         if expenses:
             for expense in expenses:
-                print(expense)
+                print(expense)          # ID, name, amount, category and priority 
         else:
             print("No expenses found in this category!")
 
-    elif choice == "6":
+    elif choice == "6":         # Update Expense by ID
         try:
             expense_id = int(input("Add Expense ID number to update: "))
         except ValueError:
@@ -103,7 +105,7 @@ while True:
         else:
             print("No expense ID found!")
 
-    elif choice == "7":
+    elif choice == "7":         # Remove Expense by ID
          try:
             expense_id = int(input("Add Expense ID number to remove: "))
          except ValueError:
@@ -115,7 +117,7 @@ while True:
          else:
              print("No expense ID found!")
 
-    elif choice == "8":
+    elif choice == "8":         # View Budget Summary
         total = manager.calculate_total()
         remaining = manager.calculate_remaining()
         print(f"Monthly Budget: ${manager.monthly_budget:.2f}")
@@ -124,6 +126,6 @@ while True:
         if remaining < 0:
             print("Warning! Your total expenses exceed the monthly budget!")
 
-    elif choice == "9":
+    elif choice == "9":     # Exit 
         print("Thank you for using Personal Budget Planner!")
         break
